@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ingeniería de Sistemas — UFPS</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rojo: #9B1C1C;
+    --rojo-vivo: #C0392B;
+    --rojo-claro: #F5E6E6;
+    --negro: #111111;
+    --blanco: #FAFAF8;
+    --gris: #F0EDE8;
+    --gris-oscuro: #6B6560;
+    --acento: #E8C547;
+    --acento2: #4A90D9;
+    --verde: #27AE60;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--blanco);
+    color: var(--negro);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: rgba(250,250,248,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(155,28,28,0.12);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem;
+    color: var(--rojo);
+    letter-spacing: -0.02em;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .nav-logo span { color: var(--negro); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 500; color: var(--gris-oscuro);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--rojo); }
+  .nav-cta {
+    background: var(--rojo); color: white;
+    padding: 0.55rem 1.4rem; border-radius: 100px;
+    font-size: 0.85rem; font-weight: 600; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--rojo-vivo); transform: scale(1.03); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 2.5rem 4rem;
+    gap: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 80% 50%, rgba(155,28,28,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 10% 80%, rgba(74,144,217,0.06) 0%, transparent 60%);
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background-image: linear-gradient(rgba(155,28,28,0.04) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(155,28,28,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .hero-left { position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--rojo-claro); color: var(--rojo);
+    padding: 0.4rem 1rem; border-radius: 100px;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-tag::before { content: '●'; font-size: 0.5rem; }
+  h1 {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    line-height: 1.05; letter-spacing: -0.03em;
+    color: var(--negro);
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+  h1 .highlight {
+    color: var(--rojo);
+    position: relative;
+    display: inline-block;
+  }
+  h1 .highlight::after {
+    content: '';
+    position: absolute; left: 0; bottom: 2px; right: 0; height: 4px;
+    background: var(--acento); border-radius: 2px; z-index: -1;
+  }
+  .hero-sub {
+    margin-top: 1.25rem; font-size: 1.05rem; color: var(--gris-oscuro);
+    line-height: 1.7; max-width: 460px;
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+  .hero-btns {
+    display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap;
+    animation: fadeUp 0.6s ease 0.3s both;
+  }
+  .btn-primary {
+    background: var(--rojo); color: white;
+    padding: 0.8rem 2rem; border-radius: 100px;
+    font-size: 0.95rem; font-weight: 600; text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: var(--rojo-vivo); transform: translateY(-2px); }
+  .btn-secondary {
+    background: transparent; color: var(--negro);
+    padding: 0.8rem 2rem; border-radius: 100px;
+    font-size: 0.95rem; font-weight: 500; text-decoration: none;
+    border: 1.5px solid rgba(17,17,17,0.2);
+    transition: border-color 0.2s, transform 0.15s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-secondary:hover { border-color: var(--rojo); color: var(--rojo); transform: translateY(-2px); }
+
+  .hero-right { position: relative; z-index: 1; animation: fadeUp 0.6s ease 0.15s both; }
+  .hero-card-stack { position: relative; height: 420px; }
+  .hero-card {
+    position: absolute;
+    background: white;
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+  .hc1 { width: 280px; top: 0; left: 60px; transform: rotate(-3deg); z-index: 2; }
+  .hc2 { width: 260px; top: 120px; left: 10px; transform: rotate(2deg); z-index: 1; }
+  .hc3 { width: 240px; top: 220px; left: 90px; transform: rotate(-1deg); z-index: 3; }
+  .hc-label { font-size: 0.7rem; font-weight: 600; color: var(--gris-oscuro); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.5rem; }
+  .hc-num { font-family: 'Syne', sans-serif; font-size: 2.4rem; font-weight: 800; color: var(--negro); line-height: 1; }
+  .hc-num span { font-size: 1rem; color: var(--gris-oscuro); font-weight: 400; }
+  .hc-desc { font-size: 0.82rem; color: var(--gris-oscuro); margin-top: 0.3rem; }
+  .hc-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+  .hc1 { border-top: 4px solid var(--rojo); }
+  .hc2 { border-top: 4px solid var(--acento); }
+  .hc3 { border-top: 4px solid var(--acento2); }
+
+  /* ── STATS BAR ── */
+  #stats {
+    background: var(--negro);
+    padding: 2.5rem 2.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0;
+    position: relative;
+  }
+  .stat-item {
+    text-align: center; padding: 1rem 1.5rem;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800;
+    color: var(--acento); line-height: 1;
+  }
+  .stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.55); margin-top: 0.4rem; }
+
+  /* ── SECTION BASE ── */
+  section { padding: 6rem 2.5rem; }
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--rojo); margin-bottom: 1rem;
+  }
+  .section-tag::before { content: '—'; }
+  h2 {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    line-height: 1.1; letter-spacing: -0.025em;
+    color: var(--negro); margin-bottom: 1.5rem;
+  }
+  .section-sub { font-size: 1rem; color: var(--gris-oscuro); line-height: 1.7; max-width: 520px; }
+
+  /* ── ÁREAS ── */
+  #areas { background: var(--gris); }
+  .areas-intro { max-width: 560px; margin-bottom: 3rem; }
+  .areas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .area-card {
+    background: white; border-radius: 16px; padding: 1.5rem;
+    border: 1px solid rgba(0,0,0,0.06);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .area-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  }
+  .area-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.1); }
+  .area-icon { font-size: 1.8rem; margin-bottom: 0.75rem; }
+  .area-name {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem;
+    color: var(--negro); margin-bottom: 0.4rem;
+  }
+  .area-desc { font-size: 0.82rem; color: var(--gris-oscuro); line-height: 1.5; }
+  .ac1::before { background: var(--rojo); }
+  .ac2::before { background: var(--acento2); }
+  .ac3::before { background: var(--acento); }
+  .ac4::before { background: var(--verde); }
+  .ac5::before { background: #9B59B6; }
+  .ac6::before { background: #E67E22; }
+
+  /* ── TECNOLOGÍAS ── */
+  #tecnologias { background: var(--negro); }
+  #tecnologias h2 { color: white; }
+  #tecnologias .section-tag { color: var(--acento); }
+  #tecnologias .section-sub { color: rgba(255,255,255,0.6); }
+  .tech-cloud {
+    display: flex; flex-wrap: wrap; gap: 0.75rem;
+    margin-top: 2.5rem;
+  }
+  .tech-pill {
+    padding: 0.55rem 1.2rem; border-radius: 100px;
+    font-size: 0.85rem; font-weight: 500;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.8);
+    transition: all 0.2s; cursor: default;
+  }
+  .tech-pill:hover {
+    border-color: var(--acento); color: var(--acento);
+    transform: scale(1.04);
+  }
+  .tech-pill.destacado {
+    background: rgba(232,197,71,0.12);
+    border-color: rgba(232,197,71,0.4);
+    color: var(--acento);
+  }
+
+  /* ── SEMILLEROS ── */
+  #semilleros { background: white; }
+  .semilleros-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem; margin-top: 2.5rem;
+  }
+  .semillero-card {
+    border: 1px solid var(--gris);
+    border-radius: 14px; padding: 1.25rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .semillero-card:hover { border-color: var(--rojo); transform: translateY(-3px); }
+  .semillero-emoji { font-size: 1.5rem; margin-bottom: 0.6rem; }
+  .semillero-name {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    font-size: 0.88rem; color: var(--negro); margin-bottom: 0.3rem;
+  }
+  .semillero-linea { font-size: 0.78rem; color: var(--gris-oscuro); line-height: 1.4; }
+
+  /* ── QUIZ (ESTILO SIMULADOR INTERACTIVO) ── */
+  #quiz { background: var(--rojo); }
+  #quiz h2 { color: white; }
+  #quiz .section-tag { color: var(--acento); }
+  #quiz .section-sub { color: rgba(255,255,255,0.7); }
+  .quiz-container {
+    max-width: 680px; margin: 2.5rem auto 0;
+    background: white; border-radius: 24px; padding: 2.5rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  }
+  .quiz-progress {
+    display: flex; gap: 6px; margin-bottom: 2rem;
+  }
+  .quiz-progress-dot {
+    height: 4px; flex: 1; border-radius: 2px;
+    background: var(--gris); transition: background 0.3s;
+  }
+  .quiz-progress-dot.active { background: var(--rojo); }
+  .quiz-q-num {
+    font-size: 0.75rem; font-weight: 600; color: var(--gris-oscuro);
+    text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.75rem;
+  }
+  .quiz-question {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.2rem;
+    color: var(--negro); margin-bottom: 1.5rem; line-height: 1.4;
+  }
+  .quiz-options { display: flex; flex-direction: column; gap: 0.75rem; }
+  .quiz-option {
+    padding: 0.9rem 1.25rem;
+    border: 1.5px solid var(--gris);
+    border-radius: 12px; cursor: pointer;
+    font-size: 0.9rem; font-weight: 400; color: var(--negro);
+    transition: all 0.18s; text-align: left; background: white;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .quiz-option::before {
+    content: attr(data-letter);
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--gris); color: var(--gris-oscuro);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: 700; flex-shrink: 0;
+    transition: all 0.18s;
+  }
+  .quiz-option:hover {
+    border-color: var(--rojo); background: var(--rojo-claro);
+  }
+  .quiz-option:hover::before { background: var(--rojo); color: white; }
+  .quiz-option.selected { border-color: var(--rojo); background: var(--rojo-claro); }
+  .quiz-option.selected::before { background: var(--rojo); color: white; }
+  .quiz-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 2rem;
+  }
+  .quiz-btn {
+    padding: 0.7rem 1.8rem; border-radius: 100px;
+    font-size: 0.88rem; font-weight: 600; cursor: pointer;
+    border: none; transition: all 0.18s;
+  }
+  .quiz-btn-next { background: var(--rojo); color: white; }
+  .quiz-btn-next:hover { background: var(--rojo-vivo); transform: scale(1.03); }
+  .quiz-btn-prev { background: var(--gris); color: var(--gris-oscuro); }
+  .quiz-btn-prev:hover { background: #e0ddd8; }
+  .quiz-btn:disabled { opacity: 0.35; cursor: not-allowed; transform: none; }
+
+  /* Resultado quiz */
+  .quiz-result { display: none; text-align: center; }
+  .quiz-result.show { display: block; }
+  .result-emoji { font-size: 3.5rem; margin-bottom: 1rem; }
+  .result-perfil {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.6rem;
+    color: var(--rojo); margin-bottom: 0.75rem;
+  }
+  .result-desc {
+    font-size: 0.92rem; color: var(--gris-oscuro); line-height: 1.7; margin-bottom: 1.5rem;
+  }
+  .result-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-bottom: 1.5rem; }
+  .result-tag {
+    background: var(--rojo-claro); color: var(--rojo);
+    padding: 0.35rem 0.9rem; border-radius: 100px;
+    font-size: 0.8rem; font-weight: 600;
+  }
+  .quiz-restart {
+    background: transparent; color: var(--rojo);
+    border: 1.5px solid var(--rojo); padding: 0.65rem 1.8rem;
+    border-radius: 100px; cursor: pointer; font-size: 0.88rem; font-weight: 600;
+    margin-top: 0.5rem; transition: all 0.18s;
+  }
+  .quiz-restart:hover { background: var(--rojo); color: white; }
+
+  /* ── PERFIL EGRESO ── */
+  #perfil { background: var(--gris); }
+  .perfil-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 3rem; align-items: center; margin-top: 2rem;
+  }
+  .competencia-list { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1rem; }
+  .comp-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 0.9rem 1rem; background: white;
+    border-radius: 12px; border: 1px solid rgba(0,0,0,0.05);
+    font-size: 0.88rem; color: var(--negro); line-height: 1.5;
+  }
+  .comp-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .ci-rojo { background: var(--rojo-claro); }
+  .ci-azul { background: #E8F4FD; }
+  .ci-verde { background: #E8F8F0; }
+  .ci-ambar { background: #FDF6E3; }
+  .ci-purp { background: #F5EEF8; }
+  .perfil-visual {
+    background: var(--negro); border-radius: 20px; padding: 2rem;
+    color: white;
+  }
+  .perfil-visual h3 {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem;
+    margin-bottom: 1.5rem; color: var(--acento);
+  }
+  .empleo-area {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.7rem 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .empleo-area:last-child { border-bottom: none; }
+  .empleo-name { font-size: 0.85rem; color: rgba(255,255,255,0.8); }
+  .empleo-bar-wrap { width: 120px; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; }
+  .empleo-bar { height: 100%; border-radius: 3px; background: var(--acento); }
+
+  /* ── CTA ── */
+  #cta {
+    background: var(--negro); text-align: center;
+    padding: 6rem 2.5rem;
+  }
+  #cta h2 { color: white; margin-bottom: 1rem; }
+  #cta p { color: rgba(255,255,255,0.6); font-size: 1rem; max-width: 480px; margin: 0 auto 2rem; line-height: 1.7; }
+  .cta-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-cta-main {
+    background: var(--acento); color: var(--negro);
+    padding: 1rem 2.5rem; border-radius: 100px;
+    font-size: 1rem; font-weight: 700; text-decoration: none;
+    transition: transform 0.15s, opacity 0.15s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-cta-main:hover { transform: scale(1.04); opacity: 0.92; }
+  .btn-cta-sec {
+    background: transparent; color: white;
+    padding: 1rem 2.5rem; border-radius: 100px;
+    font-size: 1rem; font-weight: 500; text-decoration: none;
+    border: 1.5px solid rgba(255,255,255,0.25);
+    transition: border-color 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-cta-sec:hover { border-color: rgba(255,255,255,0.6); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--negro); border-top: 1px solid rgba(255,255,255,0.07);
+    padding: 2rem 2.5rem; text-align: center;
+    color: rgba(255,255,255,0.3); font-size: 0.8rem;
+  }
+  footer strong { color: rgba(255,255,255,0.55); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── COUNTER ── */
+  .count-anim { display: inline-block; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; padding: 7rem 1.25rem 3rem; }
+    .hero-right { display: none; }
+    #stats { padding: 2rem 1.25rem; }
+    section { padding: 4rem 1.25rem; }
+    .perfil-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 2.4rem; }
+    h2 { font-size: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">IS<span>·UFPS</span></div>
+  <ul class="nav-links">
+    <li><a href="#areas">Áreas</a></li>
+    <li><a href="#tecnologias">Tecnologías</a></li>
+    <li><a href="#semilleros">Semilleros</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+    <li><a href="#perfil">Perfil</a></li>
+  </ul>
+  <a href="https://inscripciones.ufps.edu.co/" class="nav-cta" target="_blank">Inscríbete →</a>
+</nav>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-bg"></div>
+  <div class="hero-left">
+    <div class="hero-tag">Universidad Francisco de Paula Santander</div>
+    <h1>Construye el<br><span class="highlight">futuro digital</span><br>de Colombia</h1>
+    <p class="hero-sub">Ingeniería de Sistemas en la UFPS: una carrera con acreditación de alta calidad, semilleros de innovación y conexión real con la industria.</p>
+    <div class="hero-btns">
+      <a href="#quiz" class="btn-primary">¿Eres el perfil? → Descúbrelo</a>
+      <a href="#areas" class="btn-secondary">Ver la carrera ↓</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-card-stack">
+      <div class="hero-card hc1">
+        <div class="hc-label">Créditos académicos</div>
+        <div class="hc-num">164 <span>créditos</span></div>
+        <div class="hc-desc">10 semestres · Presencial diurno</div>
+      </div>
+      <div class="hero-card hc2">
+        <div class="hc-label">Acreditación de alta calidad</div>
+        <div class="hc-num">8 <span>años</span></div>
+        <div class="hc-desc">Res. 4911 del 17 de abril de 2024</div>
+      </div>
+      <div class="hero-card hc3">
+        <div class="hc-label">Semilleros activos</div>
+        <div class="hc-num">7 <span>semilleros</span></div>
+        <div class="hc-desc">IA · Web · Móvil · Redes · Datos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="stats">
+  <div class="stat-item">
+    <div class="stat-num"><span class="count-anim" data-target="33">0</span>+</div>
+    <div class="stat-label">Años de historia</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num"><span class="count-anim" data-target="164">0</span></div>
+    <div class="stat-label">Créditos académicos</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num"><span class="count-anim" data-target="10">0</span></div>
+    <div class="stat-label">Semestres</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num"><span class="count-anim" data-target="7">0</span></div>
+    <div class="stat-label">Semilleros de investigación</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num"><span class="count-anim" data-target="2">0</span></div>
+    <div class="stat-label">Grupos de investigación</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-num"><span class="count-anim" data-target="8">0</span> <span style="font-size:1rem;color:rgba(255,255,255,.4)">años</span></div>
+    <div class="stat-label">Acreditación alta calidad</div>
+  </div>
+</div>
+
+<section id="areas">
+  <div class="areas-intro reveal">
+    <div class="section-tag">Formación</div>
+    <h2>Lo que aprenderás</h2>
+    <p class="section-sub">Una malla curricular flexible que combina ciencias básicas, programación avanzada y gestión de proyectos con las tecnologías del presente y del futuro.</p>
+  </div>
+  <div class="areas-grid">
+    <div class="area-card ac1 reveal">
+      <div class="area-icon">💻</div>
+      <div class="area-name">Desarrollo de Software</div>
+      <div class="area-desc">Programación orientada a objetos, ingeniería del software, arquitectura y diseño de sistemas de información.</div>
+    </div>
+    <div class="area-card ac2 reveal">
+      <div class="area-icon">🌐</div>
+      <div class="area-name">Redes y Comunicaciones</div>
+      <div class="area-desc">Redes de computadores, seguridad informática, teoría de comunicaciones y laboratorios con equipos CISCO.</div>
+    </div>
+    <div class="area-card ac3 reveal">
+      <div class="area-icon">🗄️</div>
+      <div class="area-name">Bases de Datos</div>
+      <div class="area-desc">Diseño, implementación y gestión de bases de datos relacionales y no relacionales para sistemas empresariales.</div>
+    </div>
+    <div class="area-card ac4 reveal">
+      <div class="area-icon">📊</div>
+      <div class="area-name">Gestión de Proyectos TI</div>
+      <div class="area-desc">Administración de proyectos informáticos, formulación y evaluación de proyectos, planeación estratégica de SI.</div>
+    </div>
+    <div class="area-card ac5 reveal">
+      <div class="area-icon">🤖</div>
+      <div class="area-name">Tecnologías Emergentes</div>
+      <div class="area-desc">Inteligencia artificial, big data, IoT, blockchain, computación en la nube y realidad aumentada.</div>
+    </div>
+    <div class="area-card ac6 reveal">
+      <div class="area-icon">🔬</div>
+      <div class="area-name">Investigación e Innovación</div>
+      <div class="area-desc">Seminarios integradores, semilleros activos y trabajo de grado aplicado a problemáticas reales de la región.</div>
+    </div>
+  </div>
+</section>
+
+<section id="tecnologias">
+  <div class="reveal">
+    <div class="section-tag">Stack tecnológico</div>
+    <h2>Tecnologías que dominarás</h2>
+    <p class="section-sub">Aprenderás con las herramientas que la industria usa hoy, desde desarrollo web hasta computación en la nube.</p>
+  </div>
+  <div class="tech-cloud reveal">
+    <span class="tech-pill destacado">Python</span>
+    <span class="tech-pill destacado">JavaScript</span>
+    <span class="tech-pill destacado">Inteligencia Artificial</span>
+    <span class="tech-pill">Java</span>
+    <span class="tech-pill">SQL / NoSQL</span>
+    <span class="tech-pill">React / Angular</span>
+    <span class="tech-pill destacado">Cloud Computing</span>
+    <span class="tech-pill">Git / GitHub</span>
+    <span class="tech-pill">Docker</span>
+    <span class="tech-pill">Linux</span>
+    <span class="tech-pill destacado">Big Data</span>
+    <span class="tech-pill">MATLAB</span>
+    <span class="tech-pill">Redes CISCO</span>
+    <span class="tech-pill destacado">IoT</span>
+    <span class="tech-pill">Android / iOS</span>
+    <span class="tech-pill">Blockchain</span>
+    <span class="tech-pill">Machine Learning</span>
+    <span class="tech-pill">GeoGebra</span>
+    <span class="tech-pill">Realidad Virtual</span>
+    <span class="tech-pill destacado">Scrum / Agile</span>
+  </div>
+</section>
+
+<section id="semilleros">
+  <div class="reveal">
+    <div class="section-tag">Investigación activa</div>
+    <h2>Semilleros de investigación</h2>
+    <p class="section-sub">Desde el primer año puedes unirte a un semillero y trabajar en proyectos reales que participan en eventos nacionales e internacionales.</p>
+  </div>
+  <div class="semilleros-grid">
+    <div class="semillero-card reveal">
+      <div class="semillero-emoji">🤖</div>
+      <div class="semillero-name">SIA — Inteligencia Artificial</div>
+      <div class="semillero-linea">Sistemas complejos y computación inteligente</div>
+    </div>
+    <div class="semillero-card reveal">
+      <div class="semillero-emoji">🌐</div>
+      <div class="semillero-name">SIAWEB — Aplicaciones Web</div>
+      <div class="semillero-linea">Desarrollo y gestión de proyectos web</div>
+    </div>
+    <div class="semillero-card reveal">
+      <div class="semillero-emoji">📱</div>
+      <div class="semillero-name">SIDSMOVIL — Apps Móviles</div>
+      <div class="semillero-linea">Ingeniería del software en dispositivos móviles</div>
+    </div>
+    <div class="semillero-card reveal">
+      <div class="semillero-emoji">🐧</div>
+      <div class="semillero-name">SILUX — Software Libre</div>
+      <div class="semillero-linea">Open source, Cloud, IoT y programación competitiva</div>
+    </div>
+    <div class="semillero-card reveal">
+      <div class="semillero-emoji">🎮</div>
+      <div class="semillero-name">VIRAL — Videojuegos y VR</div>
+      <div class="semillero-linea">Videojuegos y realidad virtual aumentada</div>
+    </div>
+    <div class="semillero-card reveal">
+      <div class="semillero-emoji">🔐</div>
+      <div class="semillero-name">SIENSI — Seguridad Informática</div>
+      <div class="semillero-linea">Seguridad de la información y redes</div>
+    </div>
+    <div class="semillero-card reveal">
+      <div class="semillero-emoji">📈</div>
+      <div class="semillero-name">DATASCIENCE</div>
+      <div class="semillero-linea">Ciencia de datos, minería y análisis avanzado</div>
+    </div>
+  </div>
+</section>
+
+<section id="quiz">
+  <div style="text-align:center;" class="reveal">
+    <div class="section-tag">Simulador Vocacional</div>
+    <h2>Descubre tu superpoder tecnológico</h2>
+    <p class="section-sub" style="margin: 0 auto; max-width: 600px;">
+      Responde a estos 6 dilemas cotidianos del mundo tecnológico y descubre qué tipo de creador serás en Ingeniería de Sistemas UFPS.
+    </p>
+  </div>
+
+  <div class="quiz-container reveal">
+    <div class="quiz-progress" id="quizProgress">
+      <div class="quiz-progress-dot active"></div>
+      <div class="quiz-progress-dot"></div>
+      <div class="quiz-progress-dot"></div>
+      <div class="quiz-progress-dot"></div>
+      <div class="quiz-progress-dot"></div>
+      <div class="quiz-progress-dot"></div>
+    </div>
+
+    <div id="quizBody">
+      <div class="quiz-q-num" id="qNum">Pregunta 1 de 6</div>
+      <div class="quiz-question" id="qText"></div>
+      <div class="quiz-options" id="qOptions"></div>
+      <div class="quiz-nav">
+        <button class="quiz-btn quiz-btn-prev" id="qPrev" onclick="quizPrev()" disabled>← Anterior</button>
+        <button class="quiz-btn quiz-btn-next" id="qNext" onclick="quizNext()" disabled>Siguiente →</button>
+      </div>
+    </div>
+
+    <div class="quiz-result" id="quizResult">
+      <div class="result-emoji" id="rEmoji"></div>
+      <div class="result-perfil" id="rPerfil"></div>
+      <div class="result-desc" id="rDesc"></div>
+      <div class="result-tags" id="rTags"></div>
+      <a href="https://ww2.ufps.edu.co/oferta-academica/ingenieria-de-sistemas" target="_blank" class="btn-primary" style="display:inline-flex;margin-bottom:1rem; text-decoration: none;">
+        ¡Ver plan de estudios en Cúcuta! →
+      </a><br>
+      <button class="quiz-restart" onclick="quizRestart()">↺ Probar otras respuestas</button>
+    </div>
+  </div>
+</section>
+
+<section id="perfil">
+  <div class="section-tag reveal">Trayectoria profesional</div>
+  <h2 class="reveal">¿Dónde trabajarás?</h2>
+  <div class="perfil-grid">
+    <div>
+      <p class="section-sub reveal">El Ingeniero de Sistemas UFPS gestiona y desarrolla software para empresas, organismos gubernamentales y la sociedad, con competencias técnicas, investigativas y éticas.</p>
+      <ul class="competencia-list reveal">
+        <li class="comp-item">
+          <div class="comp-icon ci-rojo">🧩</div>
+          Resolver problemas complejos aplicando principios de ingeniería, ciencia y matemáticas
+        </li>
+        <li class="comp-item">
+          <div class="comp-icon ci-azul">🎨</div>
+          Diseñar soluciones de software para necesidades reales del entorno
+        </li>
+        <li class="comp-item">
+          <div class="comp-icon ci-verde">📋</div>
+          Formular y gestionar proyectos TI con ética y responsabilidad social
+        </li>
+        <li class="comp-item">
+          <div class="comp-icon ci-ambar">🤝</div>
+          Trabajar en equipos interdisciplinarios en contextos nacionales e internacionales
+        </li>
+        <li class="comp-item">
+          <div class="comp-icon ci-purp">🔄</div>
+          Aprendizaje continuo para adaptarse a tecnologías emergentes
+        </li>
+      </ul>
+    </div>
+    <div class="perfil-visual reveal">
+      <h3>Campos de desempeño</h3>
+      <div class="empleo-area">
+        <span class="empleo-name">Desarrollo de software</span>
+        <div class="empleo-bar-wrap"><div class="empleo-bar" style="width:95%"></div></div>
+      </div>
+      <div class="empleo-area">
+        <span class="empleo-name">Gestión de proyectos TI</span>
+        <div class="empleo-bar-wrap"><div class="empleo-bar" style="width:85%"></div></div>
+      </div>
+      <div class="empleo-area">
+        <span class="empleo-name">Seguridad informática</span>
+        <div class="empleo-bar-wrap"><div class="empleo-bar" style="width:78%"></div></div>
+      </div>
+      <div class="empleo-area">
+        <span class="empleo-name">Análisis de datos / IA</span>
+        <div class="empleo-bar-wrap"><div class="empleo-bar" style="width:82%"></div></div>
+      </div>
+      <div class="empleo-area">
+        <span class="empleo-name">Arquitectura cloud</span>
+        <div class="empleo-bar-wrap"><div class="empleo-bar" style="width:72%"></div></div>
+      </div>
+      <div class="empleo-area">
+        <span class="empleo-name">Emprendimiento tech</span>
+        <div class="empleo-bar-wrap"><div class="empleo-bar" style="width:68%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cta">
+  <h2 class="reveal">Tu código puede<br>cambiar el mundo</h2>
+  <p class="reveal">Sé parte de la comunidad de Ingeniería de Sistemas UFPS. Más de 33 años formando profesionales que transforman la región y el país.</p>
+  <div class="cta-group reveal">
+    <a href="https://inscripciones.ufps.edu.co/" class="btn-cta-main" target="_blank">Inscríbete ahora →</a>
+    <a href="https://www.ufps.edu.co/" class="btn-cta-sec" target="_blank">Conoce la UFPS</a>
+  </div>
+</section>
+
+<footer>
+  <strong>Ingeniería de Sistemas · UFPS</strong> — Universidad Francisco de Paula Santander · Cúcuta, Colombia<br>
+  Código SNIES 856 · Acreditación Alta Calidad Res. 4911 de 2024
+</footer>
+
+<script>
+/* ── SCROLL REVEAL ── */
+const revealEls = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => revealObs.observe(el));
+
+/* ── COUNTERS ── */
+const counters = document.querySelectorAll('.count-anim');
+const countObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const target = +e.target.dataset.target;
+      let cur = 0;
+      const step = Math.ceil(target / 40);
+      const timer = setInterval(() => {
+        cur += step;
+        if (cur >= target) { cur = target; clearInterval(timer); }
+        e.target.textContent = cur;
+      }, 35);
+      countObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+counters.forEach(c => countObs.observe(c));
+
+/* ── QUIZ TOTALMENTE REGENERADO PARA JÓVENES ASPIRANTES ── */
+const preguntas = [
+  {
+    texto: "1. Si tuvieras que crear el próximo gran videojuego global al estilo Minecraft o League of Legends, ¿cuál sería tu rol ideal en el equipo?",
+    opciones: [
+      { texto: "Escribir las reglas lógicas del juego, diseñar las mecánicas de combate y hacer que todo corra rápido y sin bugs.", perfil: "dev" },
+      { texto: "Crear un sistema inteligente que balancee las partidas automáticamente aprendiendo cómo juegan los usuarios.", perfil: "data" },
+      { texto: "Blindar el servidor del videojuego para evitar que hackers hagan trampa, roben cuentas o tumben las partidas.", perfil: "sec" },
+      { texto: "Ser el director de la producción, organizando los tiempos del equipo y planeando cómo lanzar el juego al mercado.", perfil: "pm" }
+    ]
+  },
+  {
+    texto: "2. Estás navegando en TikTok o Instagram y notas que la aplicación de repente sabe exactamente qué ropa o videos te gustan. ¿Qué piensas sobre eso?",
+    opciones: [
+      { texto: "Me da curiosidad saber cómo estructuraron la aplicación y la interfaz visual para que sea tan fluida.", perfil: "dev" },
+      { texto: "Me fascina pensar en el algoritmo matemático oculto analizando millones de likes para predecir mis gustos.", perfil: "data" },
+      { texto: "Me preocupa la privacidad de mis datos personales y cómo las apps rastrean lo que hago en mi teléfono.", perfil: "sec" },
+      { texto: "Pienso en el increíble modelo de negocio que construyeron para monetizar la atención de millones de jóvenes.", perfil: "pm" }
+    ]
+  },
+  {
+    texto: "3. Un streamer muy famoso sufre un hackeo en vivo: secuestran sus redes sociales y exigen dinero para devolvérselas. ¿Cómo reaccionas?",
+    opciones: [
+      { texto: "Diseñaría una app de autenticación propia con código fuerte para que recuperar contraseñas sea indestructible.", perfil: "dev" },
+      { texto: "Analizaría el rastro digital y la ubicación geográfica de los mensajes enviados por el atacante para rastrearlo.", perfil: "data" },
+      { texto: "Haría una auditoría del ataque (pentesting) para encontrar por dónde entraron y bloquear los puertos vulnerables.", perfil: "sec" },
+      { texto: "Tomaría el control de la crisis, hablaría con las plataformas de soporte y lideraría la estrategia de recuperación.", perfil: "pm" }
+    ]
+  },
+  {
+    texto: "4. Imagina que en tu colegio o universidad quieren implementar robots inteligentes para automatizar los procesos. ¿Qué idea te emociona más proponer?",
+    opciones: [
+      { texto: "Escribir los programas que controlan los movimientos y las funciones físicas del robot en tiempo real.", perfil: "dev" },
+      { texto: "Darle un 'cerebro' artificial al robot alimentándolo con bases de datos para que aprenda a reconocer rostros y voces.", perfil: "data" },
+      { texto: "Configurar una red inalámbrica cerrada y ultra-segura para que nadie pueda controlar los robots de forma maliciosa.", perfil: "sec" },
+      { texto: "Crear una startup o empresa estudiantil basada en estos robots para vender servicios tecnológicos en Cúcuta.", perfil: "pm" }
+    ]
+  },
+  {
+    texto: "5. Cuando te enfrentas a un problema matemático largo, un acertijo lógico difícil o un juego de estrategia en tu celular, ¿cómo actúas?",
+    opciones: [
+      { texto: "Empiezo a probar soluciones paso a paso, construyendo un método propio de forma muy estructurada.", perfil: "dev" },
+      { texto: "Busco patrones, estadísticas o experiencias pasadas para predecir cuál es la opción con mayor probabilidad de éxito.", perfil: "data" },
+      { texto: "Analizo los puntos débiles del problema, buscando qué reglas ocultas puedo aprovechar para resolverlo de forma segura.", perfil: "sec" },
+      { texto: "Organizo los recursos que tengo a la mano, divido el problema en partes pequeñas y guío a otros si estoy en grupo.", perfil: "pm" }
+    ]
+  },
+  {
+    texto: "6. Si pudieras dominar una tecnología del futuro hoy mismo para impresionar al mundo, ¿cuál elegirías?",
+    opciones: [
+      { texto: "Crear plataformas web masivas o apps móviles revolucionarias que usen millones de personas todos los días.", perfil: "dev" },
+      { texto: "Desarrollar una Inteligencia Artificial avanzada capaz de predecir enfermedades o tendencias globales.", perfil: "data" },
+      { texto: "Convertirme en un Hacker Ético profesional capaz de infiltrarse y defender sistemas de bancos mundiales.", perfil: "sec" },
+      { texto: "Liderar una multinacional tecnológica (como Google o Meta) diseñando las estrategias del mercado digital.", perfil: "pm" }
+    ]
+  }
+];
+
+const perfiles = {
+  dev: {
+    emoji: "🚀",
+    nombre: "Creador de Mundos e Interfaces (Desarrollador de Software)",
+    desc: "¡Tienes el don de la creación digital! Te encanta ver cómo tus ideas cobran vida de la nada. Tu mente es lógica y estructurada, ideal para programar los videojuegos, las páginas web y las aplicaciones móviles que cambiarán el mañana. ¡En la UFPS, los semilleros SIAWEB y SILUX te esperan para tirar tus primeras líneas de código profesional!",
+    tags: ["Desarrollo de Software", "Apps Móviles", "Diseño de Videojuegos", "SIAWEB / SILUX"]
+  },
+  data: {
+    emoji: "🧠",
+    nombre: "Mente Maestra de la IA y los Datos (Científico de Datos)",
+    desc: "Ves el mundo en patrones invisibles para los demás. Te apasiona entender el 'por qué' de las cosas, la inteligencia artificial y cómo los algoritmos pueden predecir el futuro analizando millones de datos. Tu potencial encaja perfectamente con el entrenamiento de redes neuronales. ¡Los semilleros SIA y DATASCIENCE en la UFPS serán tu zona de juegos!",
+    tags: ["Inteligencia Artificial", "Modelos Predictivos", "Big Data", "Semillero SIA / DATASCIENCE"]
+  },
+  sec: {
+    emoji: "🛡️",
+    nombre: "Guardián Digital y Hacker Ético (Experto en Ciberseguridad)",
+    desc: "Para ti, la seguridad y la estrategia lo son todo. Tienes el instinto de un protector y te apasiona encontrar vulnerabilidades antes de que los malos lo hagan. El hackeo ético, la encriptación de datos secretos y la protección de redes de internet estables son tu pasión. ¡Tu lugar ideal para entrenar es el semillero SIENSI de nuestra carrera!",
+    tags: ["Hacking Ético", "Seguridad en Redes", "Defensa de Datos", "Semillero SIENSI"]
+  },
+  pm: {
+    emoji: "👑",
+    nombre: "Líder de Estrategia y Startups (Director de Proyectos TI)",
+    desc: "Tienes madera de líder y una visión panorámica increíble. Sabes que la tecnología no sirve de nada si las personas no saben usarla o si no genera un impacto real. Te gusta organizar equipos, planear grandes metas mediante metodologías ágiles y crear modelos de negocio exitosos. ¡Nuestra línea de Gestión TI potenciará tu perfil directivo!",
+    tags: ["Metodologías Ágiles", "Innovación Digital", "Gerencia Tecnológica", "Emprendimiento Tech"]
+  }
+};
+
+let currentQ = 0;
+let answers = [];
+
+function renderQuestion() {
+  const q = preguntas[currentQ];
+  document.getElementById('qNum').textContent = `Pregunta ${currentQ + 1} de ${preguntas.length}`;
+  document.getElementById('qText').textContent = q.texto;
+  const opts = document.getElementById('qOptions');
+  const letras = ['A', 'B', 'C', 'D'];
+  opts.innerHTML = q.opciones.map((o, i) =>
+    `<button class="quiz-option ${answers[currentQ] === i ? 'selected' : ''}"
+      data-letter="${letras[i]}" data-idx="${i}" data-perfil="${o.perfil}"
+      onclick="selectOption(${i}, '${o.perfil}')">${o.texto}</button>`
+  ).join('');
+
+  const dots = document.querySelectorAll('.quiz-progress-dot');
+  dots.forEach((d, i) => d.classList.toggle('active', i <= currentQ));
+
+  document.getElementById('qPrev').disabled = currentQ === 0;
+  document.getElementById('qNext').disabled = answers[currentQ] === undefined;
+  document.getElementById('qNext').textContent = currentQ === preguntas.length - 1 ? '¡Revelar mi Superpoder! ✓' : 'Siguiente →';
+}
+
+function selectOption(idx, perfil) {
+  answers[currentQ] = idx;
+  document.querySelectorAll('.quiz-option').forEach((b, i) =>
+    b.classList.toggle('selected', i === idx));
+  document.getElementById('qNext').disabled = false;
+}
+
+function quizNext() {
+  if (currentQ < preguntas.length - 1) {
+    currentQ++;
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function quizPrev() {
+  if (currentQ > 0) { currentQ--; renderQuestion(); }
+}
+
+function showResult() {
+  const count = { dev: 0, data: 0, sec: 0, pm: 0 };
+  preguntas.forEach((q, i) => {
+    if (answers[i] !== undefined) count[q.opciones[answers[i]].perfil]++;
+  });
+  const winner = Object.entries(count).sort((a, b) => b[1] - a[1])[0][0];
+  const p = perfiles[winner];
+
+  document.getElementById('rEmoji').textContent = p.emoji;
+  document.getElementById('rPerfil').textContent = p.nombre;
+  document.getElementById('rDesc').textContent = p.desc;
+  document.getElementById('rTags').innerHTML = p.tags.map(t =>
+    `<span class="result-tag">${t}</span>`).join('');
+
+  document.getElementById('quizBody').style.display = 'none';
+  const res = document.getElementById('quizResult');
+  res.style.display = 'block';
+  res.classList.add('show');
+}
+
+function quizRestart() {
+  currentQ = 0; answers = [];
+  document.getElementById('quizBody').style.display = 'block';
+  document.getElementById('quizResult').style.display = 'none';
+  document.getElementById('quizResult').classList.remove('show');
+  renderQuestion();
+}
+
+renderQuestion();
+</script>
+</body>
+</html>
